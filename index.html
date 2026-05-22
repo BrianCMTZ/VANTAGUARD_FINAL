@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VANTAGUARD | Security Suite</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+</head>
+<body>
+
+<div class="bg-animation"></div>
+
+<section id="view-auth" class="full-screen flex-center glass-overlay">
+  <div class="auth-card glow-box">
+    <div class="logo-area">
+      <div class="logo-shield">V</div>
+      <h1>VANTAGUARD</span></h1>
+      <p>Arquitectura Híbrida v4.0</p>
+    </div>
+
+    <div id="login-box">
+      <div class="input-modern">
+        <span class="material-icons-round">email</span>
+        <input type="email" placeholder="Correo Corporativo">
+      </div>
+      <div class="input-modern">
+        <span class="material-icons-round">lock</span>
+        <input type="password" placeholder="Contraseña">
+      </div>
+      <button class="btn-hero" onclick="handleLogin()">ACCEDER AL MONITOR</button>
+      <p class="switch-text">¿No tienes cuenta? <span onclick="toggleAuth('register')">Registrar PYME</span></p>
+    </div>
+
+    <div id="register-box" class="hidden">
+      <div class="input-modern">
+        <span class="material-icons-round">business</span>
+        <input type="text" placeholder="Nombre de la PYME">
+      </div>
+
+      <div class="input-modern">
+        <span class="material-icons-round">groups</span>
+        <input type="number" placeholder="Cantidad de Empleados" min="1">
+      </div>
+
+      <div class="input-modern">
+        <span class="material-icons-round">email</span>
+        <input type="email" placeholder="Correo Admin">
+      </div>
+      <div class="input-modern">
+        <span class="material-icons-round">vpn_key</span>
+        <input type="password" placeholder="Crear Contraseña">
+      </div>
+      <button class="btn-hero" onclick="startWizard()">INICIAR CONFIGURACIÓN</button>
+      <p class="switch-text">¿Ya tienes cuenta? <span onclick="toggleAuth('login')">Volver</span></p>
+    </div>
+  </div>
+</section>
+
+<section id="view-wizard" class="full-screen hidden flex-center glass-overlay">
+  <div class="wizard-card">
+    <div class="wizard-progress">
+      <div class="step active" id="step-1-indicator">1</div>
+      <div class="step-line"></div>
+      <div class="step" id="step-2-indicator">2</div>
+      <div class="step-line"></div>
+      <div class="step" id="step-3-indicator">3</div>
+    </div>
+
+    <div class="wizard-content active" id="step-1">
+      <h2>Bienvenido</h2>
+      <br>
+      <p>Estás a punto de acceder a <strong>VANTAGUARD</strong>.</p>
+      <br>
+      <div class="info-tag">Licencia: Trial Pro (30 Días)</div>
+      <br>
+      <button class="btn-hero" onclick="nextStep(2)">CONTINUAR</button>
+    </div>
+
+    <div class="wizard-content hidden" id="step-2">
+      <div class="icon-pulse">
+        <span class="material-icons-round" style="font-size: 3rem; color:white;">router</span>
+      </div>
+      <h2>Vincular Hardware</h2>
+      <br>
+      <p>Enciende tu dispositivo VANTAGUARD. Busca el ID en la etiqueta inferior.</p>
+      <br>
+      <input type="text" class="input-code" placeholder="VNT-XXXX">
+      <button class="btn-secondary" onclick="simulateSearch()">BUSCAR DISPOSITIVO</button>
+      <div id="device-found-msg" class="hidden text-success">
+        <span class="material-icons-round">check_circle</span> CONEXIÓN ESTABLECIDA
+      </div>
+    </div>
+
+    <div class="wizard-content hidden" id="step-3">
+      <h2>Conexión a Red Local</h2>
+      <p style="font-size: 0.8rem; color: #aaa; margin-bottom: 20px;">Selecciona la red que la IA deberá monitorear.</p>
+      <div class="wifi-list">
+        <div class="wifi-item selected">
+          <span class="material-icons-round">wifi</span> Red_Empresarial_5G
+          <span class="material-icons-round check">check_circle</span>
+        </div>
+        <div class="wifi-item">
+          <span class="material-icons-round">wifi_lock</span> Guest_Wifi
+        </div>
+      </div>
+      <button class="btn-hero" onclick="finishWizard()">FINALIZAR Y ABRIR DASHBOARD</button>
+    </div>
+  </div>
+</section>
+
+<section id="view-terms" class="modal-backdrop hidden">
+  <div class="modal-window centered-modal">
+    <div class="modal-header">
+      <span class="material-icons-round warning-icon">gavel</span>
+      <h2>Términos y Condiciones de Uso</h2>
+    </div>
+    <div class="modal-body-scroll">
+      <div class="legal-section">
+        <h3>1. Uso de la herramienta VANTAGUARD de material Reciclado (PET)</h3>
+        <p>El usuario acepta que la carcasa del dispositivo VANTAGUARD está fabricada con polímeros reciclados. Se recomienda mantener el dispositivo en ambientes ventilados y lejos de fuentes de calor directo superior a 60°C para preservar su integridad estructural.</p>
+      </div>
+      <div class="legal-section">
+        <h3>2. Alcance de la Ciberseguridad</h3>
+        <p>VANTAGUARD actúa como un <strong>Sistema de Detección de Intrusos (IDS)</strong> pasivo. No garantiza la inmunidad total ante ciberataques sofisticados. El usuario es responsable de mantener contraseñas seguras y actualizar sus sistemas operativos.</p>
+      </div>
+      <div class="legal-section">
+        <h3>3. Privacidad y Datos (IA)</h3>
+        <p>Nuestra Inteligencia Artificial procesa metadatos de red (IP de origen, puertos, tamaño de paquetes) exclusivamente para identificar patrones anómalos. <strong>No almacenamos historial de navegación ni contenido de mensajes.</strong></p>
+      </div>
+      <div class="legal-section">
+        <h3>4. Suscripción Mensual</h3>
+        <p>El servicio tiene un costo recurrente. La falta de pago resultará en la desactivación de las funciones de IA y alertas en tiempo real, quedando el semáforo en estado "Standby".</p>
+      </div>
+      <p class="legal-footer">Al hacer clic en "Aceptar", usted confirma que ha leído y entendido los riesgos operativos.</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-outline">Rechazar</button>
+      <button class="btn-hero small" onclick="acceptTerms()">ACEPTAR Y CONTINUAR</button>
+    </div>
+  </div>
+</section>
+
+<div id="main-layout" class="hidden">
+
+  <aside class="sidebar">
+    <div class="sidebar-logo">VG</div>
+    <nav class="nav-menu">
+      <button class="nav-item active" onclick="switchTab('dash')" title="Monitor">
+        <span class="material-icons-round">space_dashboard</span>
+      </button>
+      <button class="nav-item" onclick="switchTab('forum')" title="Comunidad">
+        <span class="material-icons-round">forum</span>
+      </button>
+      <button class="nav-item" onclick="switchTab('sub')" title="Suscripción">
+        <span class="material-icons-round">workspace_premium</span>
+      </button>
+
+      <button class="nav-item" onclick="switchTab('chatbot')" title="Asistente IA">
+        <span class="material-icons-round">smart_toy</span>
+      </button>
+
+      <button class="nav-item" onclick="switchTab('support')" title="Soporte Técnico">
+        <span class="material-icons-round">support_agent</span>
+      </button>
+
+      <div class="spacer"></div>
+      <button class="nav-item" onclick="switchTab('settings')" title="Configuración">
+        <span class="material-icons-round">settings</span>
+      </button>
+    </nav>
+    <button class="nav-item logout" onclick="location.reload()">
+      <span class="material-icons-round">logout</span>
+    </button>
+  </aside>
+
+  <main class="main-container">
+
+    <header class="top-bar">
+      <div class="header-text">
+        <h1>Centro de Comando</h1>
+        <div class="live-indicator">
+          <span class="blink-dot"></span> SISTEMA ONLINE • MONITOREO ACTIVO
+        </div>
+      </div>
+      <div class="profile-card">
+        <div class="p-info">
+          <span class="p-name">Admin PYME</span>
+          <span class="p-role">Superusuario</span>
+        </div>
+        <div class="p-avatar">AD</div>
+      </div>
+    </header>
+
+    <div id="tab-dash" class="view-content active">
+      <div class="dashboard-grid">
+
+        <div class="card semaphore-hero-card" id="hero-card">
+          <div class="hero-content">
+            <div class="semaphore-body">
+              <div class="glare"></div>
+              <div class="traffic-light red" id="light-red"></div>
+              <div class="traffic-light yellow" id="light-yellow"></div>
+              <div class="traffic-light green active" id="light-green"></div>
+            </div>
+            <div class="semaphore-data">
+              <div class="status-label">ESTADO DE LA RED</div>
+              <h2 id="status-title" class="status-safe">SEGURO</h2>
+              <p id="status-desc">No se detectan amenazas activas. El tráfico fluye normalmente.</p>
+              <div class="manual-controls">
+                <span>PRUEBA DE CONEXIÓN:</span>
+                <div class="btn-group">
+                  <button onclick="setLight('green')" class="sim-btn g"></button>
+                  <button onclick="setLight('yellow')" class="sim-btn y"></button>
+                  <button onclick="setLight('red')" class="sim-btn r"></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card chart-card">
+          <div class="card-header">
+            <h3>Variables de Red - Análisis de Tráfico</h3>
+            <button class="btn-mini">HOY</button>
+          </div>
+          <div class="chart-wrapper">
+            <svg viewBox="0 0 500 150" class="svg-graph" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" style="stop-color:var(--cyan);stop-opacity:0.5" />
+                  <stop offset="100%" style="stop-color:var(--cyan);stop-opacity:0" />
+                </linearGradient>
+              </defs>
+              <line x1="0" y1="30" x2="500" y2="30" stroke="#333" stroke-width="1" />
+              <line x1="0" y1="75" x2="500" y2="75" stroke="#333" stroke-width="1" />
+              <line x1="0" y1="120" x2="500" y2="120" stroke="#333" stroke-width="1" />
+              <path d="M0,120 Q125,130 250,60 T500,20 V150 H0 Z" fill="url(#grad)" />
+              <path d="M0,120 Q125,130 250,60 T500,20" fill="none" stroke="#00f2ea" stroke-width="3" class="line-path" />
+              <circle cx="0" cy="120" r="4" fill="#00f2ea" />
+              <circle cx="250" cy="60" r="4" fill="#00f2ea" />
+              <circle cx="500" cy="20" r="4" fill="#00f2ea" />
+            </svg>
+            <div class="chart-labels">
+              <span>00:00</span><span>04:00</span><span>08:00</span><span>12:00</span><span>16:00</span><span>20:00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card log-card">
+          <h3>Bitácora de Eventos e IA</h3>
+          <div class="log-item normal">
+            <div class="log-time">10:24 AM</div>
+            <div class="log-msg"><strong>IA:</strong> Escaneo de puertos completado sin novedades.</div>
+            <div class="log-badge green">NORMAL</div>
+          </div>
+          <div class="log-item warning">
+            <div class="log-time">09:15 AM</div>
+            <div class="log-msg">Intento de conexión SSH fallido (IP: 192.168.1.45).</div>
+            <div class="log-badge yellow">ADVERTENCIA</div>
+          </div>
+        </div>
+
+        <div class="card edu-card">
+          <div class="card-header">
+            <h3>🎓 Centro de Ciberseguridad</h3>
+          </div>
+          <div class="tip-box">
+            <div class="tip-icon">💡</div>
+            <div>
+              <h4>Tip del Día:</h4>
+              <p>Cambia la contraseña predeterminada de tu router. El 80% de los ataques ocurren por dejar "admin/admin".</p>
+            </div>
+          </div>
+          <div class="threat-grid-enhanced">
+            <div class="threat-card">
+              <div class="tc-icon phishing">🎣</div>
+              <h4>Phishing</h4>
+              <p>Engaños vía email para robar claves.</p>
+              <small>Prevención: Verifica el remitente.</small>
+            </div>
+            <div class="threat-card">
+              <div class="tc-icon ransomware">🔒</div>
+              <h4>Ransomware</h4>
+              <p>Virus que "secuestra" tus archivos.</p>
+              <small>Prevención: Backups diarios.</small>
+            </div>
+            <div class="threat-card">
+              <div class="tc-icon ddos">🧟</div>
+              <h4>DDoS</h4>
+              <p>Saturación de tu red para tirarla.</p>
+              <small>Prevención: Firewall activo.</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-forum" class="view-content hidden">
+      <div class="forum-wrapper-modern">
+        <div class="forum-header">
+          <div>
+            <h2>Comunidad VantaGuard</h2>
+            <p>Conecta con expertos y otros dueños de PYMES.</p>
+          </div>
+          <button class="btn-hero small">
+            <span class="material-icons-round">add</span> Crear Discusión
+          </button>
+        </div>
+
+        <div class="forum-topics">
+          <div class="topic-card">
+            <div class="topic-votes">
+              <span class="material-icons-round">arrow_drop_up</span>
+              <span>124</span>
+            </div>
+            <div class="topic-main">
+              <div class="topic-tags">
+                <span class="tag expert">Respuesta de Experto</span>
+                <span class="tag hardware">Hardware</span>
+              </div>
+              <h3>¿Cómo limpio la carcasa PET del semáforo sin dañarla?</h3>
+              <div class="topic-meta">
+                <div class="user-avatar" style="background:#ff5722">JP</div>
+                <span>JuanPerez_Pyme</span> • <span>Hace 2 horas</span>
+              </div>
+            </div>
+            <div class="topic-stats">
+              <span class="material-icons-round">comment</span> 14
+            </div>
+          </div>
+          <div class="topic-card">
+            <div class="topic-votes">
+              <span class="material-icons-round">arrow_drop_up</span>
+              <span>85</span>
+            </div>
+            <div class="topic-main">
+              <div class="topic-tags">
+                <span class="tag official">Oficial</span>
+                <span class="tag alert">Importante</span>
+              </div>
+              <h3>[ALERTA] Nueva campaña de Phishing afectando a bancos locales</h3>
+              <div class="topic-meta">
+                <div class="user-avatar" style="background:#6d28d9">VG</div>
+                <span>VantaGuard_Team</span> • <span>Fijado</span>
+              </div>
+            </div>
+            <div class="topic-stats">
+              <span class="material-icons-round">comment</span> 42
+            </div>
+          </div>
+          <div class="topic-card">
+            <div class="topic-votes">
+              <span class="material-icons-round">arrow_drop_up</span>
+              <span>34</span>
+            </div>
+            <div class="topic-main">
+              <div class="topic-tags">
+                <span class="tag help">Duda</span>
+              </div>
+              <h3>¿Es normal que la luz verde parpadee cada 10 minutos?</h3>
+              <div class="topic-meta">
+                <div class="user-avatar" style="background:#00bcd4">CM</div>
+                <span>Carlos_Muebles</span> • <span>Hace 4 horas</span>
+              </div>
+            </div>
+            <div class="topic-stats">
+              <span class="material-icons-round">comment</span> 8
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-sub" class="view-content hidden">
+      <div class="sub-container-modern">
+        <div class="card premium-plan">
+          <div class="plan-header">
+            <span class="plan-badge">PLAN ACTUAL</span>
+            <h2>VantaGuard PRO</h2>
+            <div class="plan-price">$29.99 <span>/ mes</span></div>
+          </div>
+          <div class="plan-body">
+            <ul class="benefit-list">
+              <li><span class="material-icons-round">check_circle</span> Monitoreo IA 24/7 en tiempo real</li>
+              <li><span class="material-icons-round">check_circle</span> Acceso prioritario al Foro de Expertos</li>
+              <li><span class="material-icons-round">check_circle</span> Garantía de reemplazo de Hardware</li>
+              <li><span class="material-icons-round">check_circle</span> Reportes mensuales en PDF</li>
+            </ul>
+            <div class="plan-renewal">
+              <span class="material-icons-round">event_repeat</span>
+              Próxima renovación: <strong>15 de Marzo, 2026</strong>
+            </div>
+          </div>
+          <div class="plan-footer">
+            <button class="btn-white">Administrar Suscripción</button>
+            <button class="btn-link-white">Cancelar Plan</button>
+          </div>
+        </div>
+        <div class="card history-modern">
+          <h3>Historial de Pagos</h3>
+          <table class="history-table">
+            <thead>
+            <tr><th>Fecha</th><th>Concepto</th><th>Monto</th><th>Estado</th></tr>
+            </thead>
+            <tbody>
+            <tr><td>15 Feb, 2026</td><td>Mensualidad PRO</td><td>$29.99</td><td><span class="status-pill paid">Pagado</span></td></tr>
+            <tr><td>15 Ene, 2026</td><td>Mensualidad PRO</td><td>$29.99</td><td><span class="status-pill paid">Pagado</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-chatbot" class="view-content hidden">
+      <div class="card chat-layout">
+        <div class="chat-header">
+          <div class="chat-title">
+            <span class="material-icons-round">smart_toy</span>
+            <div>
+              <h2>Asistente VantaGuard</h2>
+              <p>IA Especializada en Ciberseguridad PYME</p>
+            </div>
+          </div>
+          <button class="btn-outline small">Limpiar Chat</button>
+        </div>
+
+        <div class="chat-body" id="chat-body">
+          <div class="message bot">
+            <div class="msg-avatar">
+              <span class="material-icons-round">smart_toy</span>
+            </div>
+            <div class="msg-content">
+              <p>Hola, Admin. He monitoreado tu red y todo parece estable. ¿Tienes alguna duda sobre phishing, contraseñas o el estado del semáforo?</p>
+              <div class="msg-time">Ahora</div>
+            </div>
+          </div>
+          <div class="message user">
+            <div class="msg-content">
+              <p>¿Cómo puedo bloquear una IP sospechosa?</p>
+              <div class="msg-time">Ahora</div>
+            </div>
+          </div>
+          <div class="message bot">
+            <div class="msg-avatar">
+              <span class="material-icons-round">smart_toy</span>
+            </div>
+            <div class="msg-content">
+              <p>Para bloquear una IP, ve a la configuración de tu router principal. Sin embargo, VANTAGUARD ya bloqueó automáticamente 3 IPs de riesgo hoy. ¿Quieres ver el reporte?</p>
+              <div class="msg-time">Ahora</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chat-input-area">
+          <input type="text" placeholder="Escribe tu consulta aquí..." id="chat-input">
+          <button class="btn-send" onclick="sendMessage()">
+            <span class="material-icons-round">send</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-support" class="view-content hidden">
+      <div class="support-container">
+        <div class="card support-card">
+          <div class="support-header">
+            <span class="material-icons-round support-icon-lg">admin_panel_settings</span>
+            <h2>Soporte Directo VANTAGUARD</h2>
+            <p>Atención personalizada. Habla directamente con nuestro equipo de ingenieros en ciberseguridad.</p>
+          </div>
+
+          <div class="contact-highlight">
+            <p>Línea Directa de Emergencia (24/7):</p>
+            <div class="phone-number">
+              <span class="material-icons-round">call</span>
+              +52 33 2982 7201
+            </div>
+            <div class="location-badge">
+              <span class="material-icons-round">business_center</span>
+              Oficinas Centrales VantaGuard - Guadalajara, Jalisco
+            </div>
+          </div>
+
+          <div class="support-actions">
+            <div class="action-item">
+              <span class="material-icons-round">chat</span>
+              <h4>Chat en Vivo</h4>
+              <p>Escríbenos y te contestamos al instante.</p>
+              <button class="btn-secondary small">Iniciar Chat</button>
+            </div>
+            <div class="action-item">
+              <span class="material-icons-round">video_call</span>
+              <h4>Habla con Nosotros</h4>
+              <p>Agenda una sesión remota con un ingeniero.</p>
+              <button class="btn-outline small">Agendar Llamada</button>
+            </div>
+            <div class="action-item">
+              <span class="material-icons-round">build</span>
+              <h4>Revisión de Hardware</h4>
+              <p>Reporta fallas en tu equipo PET.</p>
+              <button class="btn-outline small">Solicitar Revisión</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-settings" class="view-content hidden">
+      <div class="settings-container">
+        <h2 style="margin-bottom: 25px;">Configuración del Sistema</h2>
+        <div class="settings-grid">
+          <div class="card settings-card">
+            <div class="settings-header">
+              <span class="material-icons-round" style="color:var(--cyan); font-size:2rem;">router</span>
+              <div>
+                <h3>Hardware VantaGuard</h3>
+                <p class="status-text-online">Estado: Conectado</p>
+              </div>
+            </div>
+            <div class="hardware-details">
+              <p><strong>ID Dispositivo:</strong> VNT-8821-X (PET Edition)</p>
+              <p><strong>Intensidad Señal:</strong> <span style="color:var(--green)">Excelente (98%)</span></p>
+              <p><strong>Última Sincronización:</strong> Hace 2 min</p>
+            </div>
+            <div class="actions-footer">
+              <button class="btn-secondary" onclick="alert('Iniciando protocolo de reconexión...')">
+                <span class="material-icons-round" style="font-size:1rem; vertical-align:middle; margin-right:5px;">cached</span>
+                Reconectar Semáforo
+              </button>
+              <button class="btn-outline" style="margin-top:10px;">Diagnóstico de Luces</button>
+            </div>
+          </div>
+
+          <div class="card settings-card">
+            <div class="settings-header">
+              <span class="material-icons-round" style="color:var(--purple); font-size:2rem;">info</span>
+              <div>
+                <h3>Información del Sistema</h3>
+                <p>Detalles técnicos de tu instancia.</p>
+              </div>
+            </div>
+            <ul class="system-info-list">
+              <li><span>Versión de Software</span><strong>v4.0.0 (Beta)</strong></li>
+              <li><span>IP Gateway</span><strong>192.168.1.1</strong></li>
+              <li><span>Base de Datos IA</span><strong>Actualizada (Hoy 08:00 AM)</strong></li>
+              <li><span>Licencia</span><strong>Comercial / PYME PRO</strong></li>
+            </ul>
+          </div>
+
+          <div class="card settings-card">
+            <div class="settings-header">
+              <span class="material-icons-round" style="color:#aaa; font-size:2rem;">tune</span>
+              <div>
+                <h3>Preferencias</h3>
+                <p>Personaliza tu experiencia.</p>
+              </div>
+            </div>
+            <div class="toggle-row">
+              <span>Notificaciones por Correo</span>
+              <label class="switch"><input type="checkbox" checked><span class="slider round"></span></label>
+            </div>
+            <div class="toggle-row">
+              <span>Alerta Sonora en Dashboard</span>
+              <label class="switch"><input type="checkbox"><span class="slider round"></span></label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+  /* --- Lógica JS --- */
+  function toggleAuth(t) {
+    const l = document.getElementById('login-box');
+    const r = document.getElementById('register-box');
+    if(t==='register'){l.classList.add('hidden');r.classList.remove('hidden');}
+    else{l.classList.remove('hidden');r.classList.add('hidden');}
+  }
+  function handleLogin() { document.getElementById('view-auth').classList.add('hidden'); document.getElementById('view-terms').classList.remove('hidden'); }
+  function startWizard() { document.getElementById('view-auth').classList.add('hidden'); document.getElementById('view-wizard').classList.remove('hidden'); }
+  function nextStep(n) {
+    document.querySelectorAll('.wizard-content').forEach(e=>e.classList.add('hidden'));
+    document.getElementById('step-'+n).classList.remove('hidden');
+    document.getElementById('step-'+n+'-indicator').classList.add('active');
+  }
+  function simulateSearch() {
+    const btn = document.querySelector('.btn-secondary');
+    btn.innerText = "ESCANNEANDO...";
+    setTimeout(()=>{
+      btn.style.display='none';
+      document.getElementById('device-found-msg').classList.remove('hidden');
+      setTimeout(()=>nextStep(3), 1500);
+    }, 1500);
+  }
+  function finishWizard(){ document.getElementById('view-wizard').classList.add('hidden'); document.getElementById('view-terms').classList.remove('hidden'); }
+  function acceptTerms(){ document.getElementById('view-terms').classList.add('hidden'); document.getElementById('main-layout').classList.remove('hidden'); }
+
+  function switchTab(t){
+    document.querySelectorAll('.view-content').forEach(e=>e.classList.add('hidden'));
+    document.getElementById('tab-'+t).classList.remove('hidden');
+    document.querySelectorAll('.nav-item').forEach(e=>e.classList.remove('active'));
+    event.currentTarget.classList.add('active');
+  }
+
+  // Semáforo Estático
+  function setLight(color) {
+    document.querySelectorAll('.traffic-light').forEach(l => l.classList.remove('active'));
+    document.getElementById('light-'+color).classList.add('active');
+    const title = document.getElementById('status-title');
+    const desc = document.getElementById('status-desc');
+    const hero = document.getElementById('hero-card');
+    hero.className = 'card semaphore-hero-card';
+    if(color === 'green') {
+      hero.classList.add('s-green');
+      title.innerText = "SEGURO";
+      title.className = "status-safe";
+      desc.innerText = "No se detectan amenazas activas. El tráfico fluye normalmente.";
+    } else if (color === 'yellow') {
+      hero.classList.add('s-yellow');
+      title.innerText = "PRECAUCIÓN";
+      title.className = "status-warn";
+      desc.innerText = "Tráfico inusual detectado. IA analizando paquetes sospechosos.";
+    } else {
+      hero.classList.add('s-red');
+      title.innerText = "PELIGRO";
+      title.className = "status-danger";
+      desc.innerText = "ATAQUE CRÍTICO DETECTADO. Se recomienda desconectar la red.";
+    }
+  }
+
+  // Simulación envío mensaje chat
+  function sendMessage() {
+    const input = document.getElementById('chat-input');
+    const body = document.getElementById('chat-body');
+    if(input.value.trim() !== "") {
+      const userMsg = `<div class="message user"><div class="msg-content"><p>${input.value}</p><div class="msg-time">Ahora</div></div></div>`;
+      body.innerHTML += userMsg;
+      input.value = "";
+      body.scrollTop = body.scrollHeight;
+      // Respuesta automática
+      setTimeout(() => {
+        const botMsg = `<div class="message bot"><div class="msg-avatar"><span class="material-icons-round">smart_toy</span></div><div class="msg-content"><p>Entendido. Estoy procesando tu solicitud con la base de datos de VANTAGUARD...</p><div class="msg-time">Ahora</div></div></div>`;
+        body.innerHTML += botMsg;
+        body.scrollTop = body.scrollHeight;
+      }, 1000);
+    }
+  }
+</script>
+</body>
+</html>
